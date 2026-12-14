@@ -56,7 +56,7 @@
       '<div class="am-eyebrow">ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI<br><span class="am-dept">OFFICE OF CURRICULAR AFFAIRS &middot; ASCEND CURRICULUM</span></div>' +
       '<span class="am-btns"><a class="am-hub am-home" id="am-home" href="#" hidden>&#8962; <span class="am-lg">Dashboard home</span><span class="am-sm">Home</span></a></span></div>' +
       '<h1>' + esc(d.title || document.title) + '</h1>' +
-      '<div class="am-motto"><span class="a">Climb higher.</span><span class="b">Reach further.</span><span class="c">Care deeper.</span></div></div>' +
+      '</div>' +
       '<div class="am-util"><div class="in"><span>' + esc(d.site || "") + '</span>' +
       (nav.length ? '<span class="am-nav">' + nav.map(function (n) { return '<a href="' + esc(n.h) + '"' + (n.on ? ' class="on"' : '') + '>' + esc(n.l) + '</a>'; }).join("") + '</span>' : "") +
       '</div></div><div class="am-stripe"><i></i><i></i><i></i></div>';
