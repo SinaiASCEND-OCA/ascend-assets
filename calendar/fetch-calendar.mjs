@@ -4,7 +4,7 @@
    recurring events, and writes data/events.json for index.html to render.
 
      node fetch-calendar.mjs            # writes data/events.json
-     WINDOW_BACK=460 WINDOW_AHEAD=730   # optional: days kept before / after today
+     WINDOW_BACK=460 WINDOW_AHEAD=730   # optional: days kept before / after today (default start: 1 July, two academic years back)
 
    No credentials are needed: every calendar in calendars.json must be set to
    "Make available to public" in Google Calendar settings. The GitHub Actions
@@ -23,7 +23,12 @@ import ical from "node-ical";
 const calendars = JSON.parse(readFileSync("calendars.json", "utf8"));
 const DAY = 86400000;
 const now = new Date();
-const winStart = new Date(now.getTime() - (Number(process.env.WINDOW_BACK) || 460) * DAY);   /* 15 months back covers the previous academic year from BaseCamp onward */
+/* Window start: 1 July of the academic year two years back (Dec 2026 -> 1 Jul 2024), so every class keeps its
+   earlier years. A rolling 460 days dropped Aug-Sep of the previous year as the months passed (on 16 Dec 2026 it
+   cut at 12 Sep 2025: Class of 2029 MCG fell to 1 session, Class of 2028 Endocrinology vanished).
+   WINDOW_BACK (days) still overrides. */
+const ayStartYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+const winStart = process.env.WINDOW_BACK ? new Date(now.getTime() - Number(process.env.WINDOW_BACK) * DAY) : new Date(ayStartYear - 2, 6, 1);
 const winEnd = new Date(now.getTime() + (Number(process.env.WINDOW_AHEAD) || 730) * DAY);
 
 const OSCE_HOURS = 3;             /* per student, however long the OSCE day runs */
